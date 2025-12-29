@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Home</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <!--
+      Need a visual blank slate?
+      Remove all code in `styles.css`!
+    -->
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <nav>
+      <a href="/" aria-current="page">Home</a>
+      <a href="/page2.html">Other page</a>
+    </nav>
+    <main>
+      <h1>Home page</h1>
+    </main>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İç Mimar Portfolio - Minimalist Tasarım</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #FAFAFA;
+            color: #1A1A1A;
+            line-height: 1.6;
+            transition: all 0.6s ease;
+        }
+
+        /* DARK MODE */
+        body.dark {
+            background: #0F0F0F;
+            color: #FAFAFA;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(250, 250, 250, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #E5E5E5;
+            transition: all 0.6s ease;
+        }
+
+        body.dark nav {
+            background: rgba(15, 15, 15, 0.95);
+            border-bottom-color: #2A2A2A;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-center a {
+            color: #666666;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        body.dark .nav-center a {
+            color: #A0A0A0;
+        }
+
+        .nav-center a:hover {
+            color: #1A1A1A;
+        }
+
+        body.dark .nav-center a:hover {
+            color: #FAFAFA;
+        }
+
+        /* Theme Switch */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-label {
+            font-size: 12px;
+            color: #666666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        body.dark .theme-label {
+            color: #A0A0A0;
+        }
+
+        .theme-switch {
+            position: relative;
+            width: 60px;
+            height: 28px;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #E5E5E5;
+            transition: 0.4s;
+            border-radius: 34px;
+            border: 1px solid #E5E5E5;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "☀️";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 2px;
+            background: white;
+            transition: 0.4s;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        input:checked + .slider {
+            background: #2C3E50;
+            border-color: #2C3E50;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(32px);
+            content: "🌙";
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #666666;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        body.dark .hero-subtitle {
+            color: #A0A0A0;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 300;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        .hero h1 strong {
+            font-weight: 600;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: #666666;
+            margin-bottom: 50px;
+            line-height: 1.8;
+        }
+
+        body.dark .hero-description {
+            color: #A0A0A0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: #1A1A1A;
+            color: #FAFAFA;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            border: 2px solid #1A1A1A;
+        }
+
+        body.dark .cta-button {
+            background: #FAFAFA;
+            color: #1A1A1A;
+            border-color: #FAFAFA;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: #1A1A1A;
+            transform: translateY(-3px);
+        }
+
+        body.dark .cta-button:hover {
+            background: transparent;
+            color: #FAFAFA;
+        }
+
+        /* Stats */
+        .stats {
+            padding: 100px 80px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            border-top: 1px solid #E5E5E5;
+            border-bottom: 1px solid #E5E5E5;
+        }
+
+        body.dark .stats {
+            border-color: #2A2A2A;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666666;
+        }
+
+        body.dark .stat-label {
+            color: #A0A0A0;
+        }
+
+        /* Section */
+        .section {
+            padding: 120px 80px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            font-size: 16px;
+            color: #666666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        body.dark .section-description {
+            color: #A0A0A0;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            list-style: none;
+        }
+
+        .filter-tabs button {
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #666666;
+            cursor: pointer;
+            padding: 10px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        body.dark .filter-tabs button {
+            color: #A0A0A0;
+        }
+
+        .filter-tabs button.active {
+            color: #1A1A1A;
+        }
+
+        body.dark .filter-tabs button.active {
+            color: #FAFAFA;
+        }
+
+        .filter-tabs button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #D4AF37;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .project-card {
+            background: white;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+
+        body.dark .project-card {
+            background: #1A1A1A;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark .project-card:hover {
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            transition: all 0.6s ease;
+        }
+
+        .project-image.day {
+            opacity: 1;
+        }
+
+        .project-image.night {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+        }
+
+        body.dark .project-image.day {
+            opacity: 0;
+        }
+
+        body.dark .project-image.night {
+            opacity: 1;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 40px;
+        }
+
+        .project-category {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #D4AF37;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .project-title {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .project-description {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        body.dark .project-description {
+            color: #A0A0A0;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 30px;
+            font-size: 12px;
+            color: #666666;
+        }
+
+        body.dark .project-meta {
+            color: #A0A0A0;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: #E5E5E5;
+            border: 1px solid #E5E5E5;
+        }
+
+        body.dark .services-grid {
+            background: #2A2A2A;
+            border-color: #2A2A2A;
+        }
+
+        .service-card {
+            background: white;
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        body.dark .service-card {
+            background: #1A1A1A;
+        }
+
+        .service-card:hover {
+            background: #FAFAFA;
+        }
+
+        body.dark .service-card:hover {
+            background: #0F0F0F;
+        }
+
+        .service-number {
+            font-size: 14px;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .service-title {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .service-description {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.8;
+        }
+
+        body.dark .service-description {
+            color: #A0A0A0;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: white;
+            padding: 120px 80px;
+            text-align: center;
+        }
+
+        body.dark .contact-section {
+            background: #1A1A1A;
+        }
+
+        .contact-title {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .contact-description {
+            font-size: 18px;
+            color: #666666;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        body.dark .contact-description {
+            color: #A0A0A0;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .contact-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666666;
+            margin-bottom: 15px;
+        }
+
+        body.dark .contact-label {
+            color: #A0A0A0;
+        }
+
+        .contact-value {
+            font-size: 18px;
+        }
+
+        .contact-value a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-value a:hover {
+            color: #D4AF37;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 80px;
+            border-top: 1px solid #E5E5E5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark footer {
+            border-top-color: #2A2A2A;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: #666666;
+        }
+
+        body.dark .footer-copyright {
+            color: #A0A0A0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .social-links a {
+            color: #666666;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        body.dark .social-links a {
+            color: #A0A0A0;
+        }
+
+        .social-links a:hover {
+            color: #1A1A1A;
+        }
+
+        body.dark .social-links a:hover {
+            color: #FAFAFA;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav, .hero, .section, .contact-section, footer {
+                padding-left: 40px;
+                padding-right: 40px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 60px 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">İÇ MİMAR</div>
+        <ul class="nav-center">
+            <li><a href="#projects">Projeler</a></li>
+            <li><a href="#services">Hizmetler</a></li>
+            <li><a href="#about">Hakkımda</a></li>
+            <li><a href="#contact">İletişim</a></li>
+        </ul>
+        <div class="theme-switch-wrapper">
+            <span class="theme-label">Gündüz</span>
+            <label class="theme-switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider"></span>
+            </label>
+            <span class="theme-label">Gece</span>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">İç Mimarlık & Tasarım</p>
+            <h1>
+                Mekanları Dönüştüren
+                <strong>Minimalist Dokunuşlar</strong>
+            </h1>
+            <p class="hero-description">
+                Her proje, işlevsellik ve estetiğin mükemmel birleşimi. 
+                Yaşam alanlarınızı zamansız tasarımlara dönüştürüyorum.
+            </p>
+            <a href="#projects" class="cta-button">Projeleri İncele</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-number">120+</div>
+            <div class="stat-label">Tamamlanan Proje</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">Müşteri Memnuniyeti</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">8</div>
+            <div class="stat-label">Yıllık Deneyim</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">15</div>
+            <div class="stat-label">Ödül</div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <div class="section-header">
+            <h2 class="section-title">Seçilmiş Projeler</h2>
+            <p class="section-description">
+                Her tasarım, müşterimin hikayesini ve vizyonunu yansıtan özgün bir yaratım
+            </p>
+        </div>
+
+        <ul class="filter-tabs">
+            <li><button class="active" data-filter="all">Tümü</button></li>
+            <li><button data-filter="residential">Konut</button></li>
+            <li><button data-filter="commercial">Ticari</button></li>
+            <li><button data-filter="hospitality">Otel & Restoran</button></li>
+        </ul>
+
+        <div class="projects-grid">
+            <div class="project-card" data-category="residential">
+                <div class="project-image-wrapper">
+                    <div class="project-image day" style="background: linear-gradient(135deg, #F5F5F0 0%, #E8E8E0 100%);"></div>
+                    <div class="project-image night" style="background: linear-gradient(135deg, #2C2C2C 0%, #1A1A1A 100%);"></div>
+                </div>
+                <div class="project-info">
+                    <div class="project-category">Konut</div>
+                    <h3 class="project-title">Modern Daire, Nişantaşı</h3>
+                    <p class="project-description">
+                        160m² alana yayılan minimalist ve fonksiyonel yaşam alanı tasarımı.
+                    </p>
+                    <div class="project-meta">
+                        <span>📐 160 m²</span>
+                        <span>📅 2024</span>
+                        <span>⏱️ 4 Ay</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="commercial">
+                <div class="project-image-wrapper">
+                    <div class="project-image day" style="background: linear-gradient(135deg, #FAF9F6 0%, #EDEADE 100%);"></div>
+                    <div class="project-image night" style="background: linear-gradient(135deg, #252525 0%, #1C1C1C 100%);"></div>
+                </div>
+                <div class="project-info">
+                    <div class="project-category">Ticari</div>
+                    <h3 class="project-title">Ofis Tasarımı, Levent</h3>
+                    <p class="project-description">
+                        Yaratıcılığı teşvik eden, açık konsept çalışma alanı.
+                    </p>
+                    <div class="project-meta">
+                        <span>📐 280 m²</span>
+                        <span>📅 2024</span>
+                        <span>⏱️ 6 Ay</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="hospitality">
+                <div class="project-image-wrapper">
+                    <div class="project-image day" style="background: linear-gradient(135deg, #F8F8F5 0%, #E5E5DC 100%);"></div>
+                    <div class="project-image night" style="background: linear-gradient(135deg, #2A2A2A 0%, #1E1E1E 100%);"></div>
+                </div>
+                <div class="project-info">
+                    <div class="project-category">Otel & Restoran</div>
+                    <h3 class="project-title">Butik Kafe, Karaköy</h3>
+                    <p class="project-description">
+                        Endüstriyel ve vintage unsurların buluştuğu samimi mekan.
+                    </p>
+                    <div class="project-meta">
+                        <span>📐 120 m²</span>
+                        <span>📅 2023</span>
+                        <span>⏱️ 3 Ay</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="residential">
+                <div class="project-image-wrapper">
+                    <div class="project-image day" style="background: linear-gradient(135deg, #FAFAF8 0%, #E9E9E4 100%);"></div>
+                    <div class="project-image night" style="background: linear-gradient(135deg, #282828 0%, #1B1B1B 100%);"></div>
+                </div>
+                <div class="project-info">
+                    <div class="project-category">Konut</div>
+                    <h3 class="project-title">Villa Tasarımı, Bodrum</h3>
+                    <p class="project-description">
+                        Akdeniz esintili, doğa ile iç içe lüks villa konsepti.
+                    </p>
+                    <div class="project-meta">
+                        <span>📐 320 m²</span>
+                        <span>📅 2023</span>
+                        <span>⏱️ 8 Ay</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="section-header">
+            <h2 class="section-title">Hizmetler</h2>
+            <p class="section-description">
+                Konseptten uygulamaya, her aşamada yanınızdayım
+            </p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-number">01</div>
+                <h3 class="service-title">Konsept Tasarım</h3>
+                <p class="service-description">
+                    Mekanınızın ruhunu yansıtan özgün konsept ve mood board çalışmaları
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-number">02</div>
+                <h3 class="service-title">3D Görselleştirme</h3>
+                <p class="service-description">
+                    Gündüz ve gece renderları ile projenizi hayalinizdeki gibi görün
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-number">03</div>
+                <h3 class="service-title">Proje Yönetimi</h3>
+                <p class="service-description">
+                    Baştan sona eksiksiz proje takibi ve koordinasyon
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-number">04</div>
+                <h3 class="service-title">Mobilya Tasarımı</h3>
+                <p class="service-description">
+                    Mekanınıza özel, custom mobilya ve dekorasyon çözümleri
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-number">05</div>
+                <h3 class="service-title">Aydınlatma Tasarımı</h3>
+                <p class="service-description">
+                    Her saati mükemmel kılan profesyonel aydınlatma planlaması
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-number">06</div>
+                <h3 class="service-title">Danışmanlık</h3>
+                <p class="service-description">
+                    Malzeme seçimi ve satın alma süreçlerinde uzman desteği
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2 class="contact-title">Hayalinizdeki Mekanı Birlikte Yaratalım</h2>
+        <p class="contact-description">
+            Projeniz için ücretsiz konsültasyon randevusu alın. 
+            Size özel tasarım çözümleri geliştirmek için sabırsızlanıyorum.
+        </p>
+        <a href="#" class="cta-button">Ücretsiz Görüşme</a>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-label">Email</div>
+                <div class="contact-value">
+                    <a href="mailto:hello@icmimar.com">hello@icmimar.com</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-label">Telefon</div>
+                <div class="contact-value">
+                    <a href="tel:+905551234567">+90 555 123 45 67</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-label">Lokasyon</div>
+                <div class="contact-value">İstanbul, Türkiye</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-copyright">
+            © 2025 İç Mimar. Tüm hakları saklıdır.
+        </div>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Pinterest</a>
+            <a href="#">Behance</a>
+            <a href="#">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle - Basit ve etkili
+        const toggle = document.getElementById('themeToggle');
+        
+        toggle.addEventListener('change', function() {
+            document.body.classList.toggle('dark');
+        });
+
+        // Filter Projects
+        const filterButtons = document.querySelectorAll('.filter-tabs button');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.dataset.filter;
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
